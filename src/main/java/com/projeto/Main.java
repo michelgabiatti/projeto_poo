@@ -1,5 +1,6 @@
 package com.projeto;
 
+import java.io.EOFException;
 import java.io.IOException;
 
 import com.projeto.ui.ConsoleUI;
@@ -31,8 +32,10 @@ public class Main {
                     }
                 }
             }
+        } catch (EOFException e) {
+            // A entrada acabou antes de uma confirmação. O try já fechou o terminal.
         } catch (IOException e) {
-            System.err.println("Erro ao inicializar o terminal: " + e.getMessage());
+            System.err.println("Erro no terminal: " + e.getMessage());
         }
     }
 }
